@@ -8,6 +8,20 @@ from pydantic import BaseModel, EmailStr
 import bcrypt
 from typing import Optional
 
+#database configuration
+def connect_DB ():
+    database_url = os.getenv("DATABASE_URL")
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace("postgres://", "postgresql://", 1)
+        return psycopg2.connect(database_url)
+    return psycopg2.connect(
+        host = "localhost",
+        port = 5432,
+        dbname = "user",
+        user = "postgres",
+        password = "12345"
+    )
+
 # Define startup/shutdown logic here
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -42,20 +56,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-#database configuration
-def connect_DB ():
-    database_url = os.getenv("DATABASE_URL")
-    if database_url.startswith("postgres://"):
-        database_url = database_url.replace("postgres://", "postgresql://", 1)
-        return psycopg2.connect(database_url)
-    return psycopg2.connect(
-        host = "localhost",
-        port = 5432,
-        dbname = "user",
-        user = "postgres",
-        password = "12345"
-    )
 
 #read api
 @app.get("/read")
