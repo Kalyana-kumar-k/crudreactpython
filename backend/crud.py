@@ -9,17 +9,18 @@ import bcrypt
 from typing import Optional
 
 #database configuration
-def connect_DB ():
+def connect_DB():
     database_url = os.getenv("DATABASE_URL")
-    if database_url.startswith("postgres://"):
-        database_url = database_url.replace("postgres://", "postgresql://", 1)
+    if database_url:
+        if database_url.startswith("postgres://"):
+            database_url = database_url.replace("postgres://", "postgresql://", 1)
         return psycopg2.connect(database_url)
     return psycopg2.connect(
-        host = "localhost",
-        port = 5432,
-        dbname = "user",
-        user = "postgres",
-        password = "12345"
+        host="localhost",
+        port=5432,
+        dbname="user",
+        user="postgres",
+        password="12345"
     )
 
 # Define startup/shutdown logic here
@@ -51,7 +52,7 @@ FRONTEND_URL = os.getenv("FRONTEND_URL","http://localhost:5173").rstrip("/")
 #Enable CORS for frontend requests
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["FRONTEND_URL","http://localhost:5173"],
+    allow_origins=[FRONTEND_URL,"http://localhost:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
