@@ -8,6 +8,8 @@ import {
 } from "lucide-react";
 import Usermodal from "./Usermodal";
 
+import pic from "../assets/user.png"
+
 const colors = [
   "#E5B8F4", // Soft Purple
   "#8FA8E8", // Periwinkle Blue
@@ -216,7 +218,7 @@ const Usersui = () => {
               <img
                 className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shrink-0 
             bg-slate-500 ring-2 ring-fuchsia-500/40"
-                src={user.photo || "./src/assets/user.png"}
+                src={user.photo || pic}
                 alt="User profile avatar"
               />
               <div className="min-w-0 flex-1">
