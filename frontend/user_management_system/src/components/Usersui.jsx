@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import {
   UserRoundPlus,
   UserPen,
@@ -8,16 +8,15 @@ import {
 } from "lucide-react";
 import Usermodal from "./Usermodal";
 
-import pic from "../assets/user.png"
+import pic from "../assets/user.png";
 
-const colors = [
-  "#E5B8F4", // Soft Purple
-  "#8FA8E8", // Periwinkle Blue
-  "#A8E082", // Lime Green
-  "#F7B267", // Warm Orange
-  "#7BDFF2", // Sky Cyan
-  "#F28482", // Coral Red
-  "#84A59D", // Sage Teal
+const RING_COLORS = [
+  "ring-red-500",
+  "ring-blue-500",
+  "ring-green-500",
+  "ring-yellow-500",
+  "ring-purple-500",
+  "ring-pink-500",
 ];
 
 const Usersui = () => {
@@ -26,6 +25,16 @@ const Usersui = () => {
   const [loading, setLoading] = useState(true);
   const [isOpen, setIsopen] = useState(false);
   const [editUser, setEditUser] = useState(null);
+
+  /* choose image ring color function */
+  const userRingMap = useMemo(() => {
+    const map = {};
+    users.forEach((user) => {
+      const randomIndex = Math.floor(Math.random() * RING_COLORS.length);
+      map[user.email] = RING_COLORS[randomIndex];
+    });
+    return map;
+  }, [users]);
 
   // Add this line at the top of your React component file
   const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
@@ -216,8 +225,8 @@ const Usersui = () => {
             {/* Avatar, username, and email */}
             <div className="flex items-center gap-3.5 min-w-0 w-full sm:w-auto">
               <img
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shrink-0 
-            bg-slate-500 ring-2 ring-fuchsia-500/40"
+                className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shrink-0 
+                  bg-slate-500 ring-2 ${userRingMap[user.email]}`}
                 src={user.photo || pic}
                 alt="User profile avatar"
               />
